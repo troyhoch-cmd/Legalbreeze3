@@ -40,3 +40,18 @@ Set `ASTRA_6_ENDPOINT` to the fully qualified HTTPS inference URL provided by yo
 3. Run the full CMAR draft from the team’s approved test matter. Verify that both Word files open, rejecting all edits restores the original text, and the memo links to its supplied authorities. Check that the memo addresses Navajo Nation law and forum before proposing Arizona-law changes. Review the paragraphs the exporter preserved due to complex Word markup.
 
 The CMAR export has been tested with seven representative edits and simulated Astra 6 responses. Use a test matter approved for the actual Astra 6 deployment to exercise the live path.
+
+### Run the Word download smoke test after deployment
+
+Load the dev Word endpoint’s bearer credential into `LEGALBREEZE_WORKFLOW_TOKEN` using your secrets manager. Run from the repo root with the **full, approved CMAR contract** and a new private output directory outside the checkout.
+
+```sh
+python3 design/scripts/test-word-downloads.py \
+  "/secure/test-matter/LR.167.0526 CMAR draft contract.docx" \
+  --authorities /secure/test-matter/approved-authorities.json \
+  --out /secure/test-matter/word-smoke-results
+```
+
+The default endpoint is `https://dev.legalbreeze.com/api/workflows/word`. Supply `--endpoint` for a different deployed route and `--timeout` if the live review needs more time. The authorities file is optional and uses the endpoint’s JSON array of `{ "label": "...", "text": "...", "url": "https://..." }` objects. When supplied, the test expects at least one of those authorities to be cited. Without it, the test checks contract citations.
+
+The script sends one live request and saves both validated Word files. It checks the Word packages, new tracked revisions, original paragraph text after rejecting those revisions, and memo citations against the input. It prints the request ID without logging the contract, credential, or model response. Use that ID to correlate the run with the dev backend and configured Astra 6 deployment. Open both files in Word for a final layout and counsel review.
