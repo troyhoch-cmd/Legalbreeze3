@@ -149,7 +149,7 @@ export default function EthicalAIPage() {
   return (
     <>
       <section className="relative bg-slate-950 pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-brand-500/[0.02] rounded-full blur-[120px]" />
         </div>
         <div className="container-max mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

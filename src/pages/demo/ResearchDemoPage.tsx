@@ -1,3 +1,4 @@
+import { demoBookingHref } from '../../lib/demo-booking';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -93,7 +94,7 @@ export default function ResearchDemoPage() {
   return (
     <div className="min-h-screen bg-slate-950">
       <section className="relative pt-32 pb-12 md:pt-40 md:pb-16">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-brand-500/[0.02] rounded-full blur-[120px]" />
         </div>
         <div className="container-max mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -326,7 +327,7 @@ export default function ResearchDemoPage() {
                       share with your team, and track research history across matters.
                     </p>
                     <div className="grid sm:grid-cols-3 gap-3">
-                      <Link to="/contact" className="btn-primary text-sm px-4 py-2.5 gap-2 justify-center">
+                      <Link to={demoBookingHref} className="btn-primary text-sm px-4 py-2.5 gap-2 justify-center">
                         <Calendar className="w-4 h-4" />
                         Book Demo
                       </Link>
@@ -362,7 +363,7 @@ export default function ResearchDemoPage() {
                     saved queries, and team collaboration. Book a demo to see the complete workflow.
                   </p>
                   <div className="flex flex-wrap gap-3">
-                    <Link to="/contact" className="btn-primary text-sm px-6 py-2.5 gap-2">
+                    <Link to={demoBookingHref} className="btn-primary text-sm px-6 py-2.5 gap-2">
                       Book Demo
                       <ArrowRight className="w-4 h-4" />
                     </Link>

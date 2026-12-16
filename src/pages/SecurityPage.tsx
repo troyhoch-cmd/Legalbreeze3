@@ -1,3 +1,4 @@
+import { demoBookingHref } from '../lib/demo-booking';
 import { Link } from 'react-router-dom';
 import {
   Shield, Lock, Server, Eye, Award, FileCheck, Database, Users,
@@ -144,7 +145,7 @@ export default function SecurityPage() {
   return (
     <>
       <section className="relative bg-slate-950 pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-brand-500/[0.02] rounded-full blur-[120px]" />
         </div>
         <div className="container-max mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -167,7 +168,7 @@ export default function SecurityPage() {
                 Request Security Pack
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link to="/contact" className="btn-outline text-sm px-8 py-3.5">
+              <Link to={demoBookingHref} className="btn-outline text-sm px-8 py-3.5">
                 Book a 15-min Demo
               </Link>
             </div>
@@ -481,7 +482,7 @@ export default function SecurityPage() {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
             <div>
               <h3 className="text-sm font-semibold text-slate-100 mb-6 flex items-center gap-2">
                 <Download className="w-4 h-4 text-brand-500" />
@@ -489,12 +490,12 @@ export default function SecurityPage() {
               </h3>
               <div className="space-y-4">
                 {securityDocuments.map((doc) => (
-                  <div key={doc.title} className="p-5 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-brand-500/30 transition-all group flex items-start gap-4">
+                  <div key={doc.title} className="p-5 rounded-xl border border-slate-800 bg-slate-950/50 hover:border-brand-500/30 transition-all group grid grid-cols-[auto_minmax(0,1fr)] sm:grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4">
                     <div className="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center shrink-0 group-hover:bg-brand-500/10 transition-colors">
                       <FileText className="w-5 h-5 text-brand-500" strokeWidth={1.5} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
                         <h4 className="text-sm font-semibold text-slate-100">{doc.title}</h4>
                         <span className="text-[0.65rem] font-medium text-slate-500 bg-slate-800 px-1.5 py-0.5 rounded">
                           {doc.format}
@@ -509,7 +510,7 @@ export default function SecurityPage() {
                     </div>
                     <Link
                       to="/contact"
-                      className="btn-outline text-xs py-2 px-3 gap-1.5 shrink-0"
+                      className="btn-outline col-start-2 sm:col-start-auto justify-self-start text-xs py-2 px-3 gap-1.5"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Request

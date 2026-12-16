@@ -1,3 +1,4 @@
+import { demoBookingHref } from '../lib/demo-booking';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -31,19 +32,19 @@ const workflows: Workflow[] = [
     icon: FileText,
     title: 'Contract Review',
     tagline: 'Clause-by-clause analysis with risk scoring',
-    description: 'Upload any contract and receive AI-powered clause analysis, risk identification, and suggested redlines based on your firm playbook.',
+    description: 'Review contract wording against supplied instructions and produce proposed changes for attorney review.',
     forRoles: ['Attorneys', 'Paralegals'],
     steps: [
       { title: 'Upload Contract', description: 'Drop vendor agreements, leases, NDAs, or employment contracts' },
-      { title: 'AI Analyzes Clauses', description: 'Each clause scored for risk against your firm standards' },
+      { title: 'AI Analyzes Clauses', description: 'Review clauses against the supplied instructions' },
       { title: 'Review Flagged Issues', description: 'See explanations and suggested revisions for each risk' },
-      { title: 'Export Redlines', description: 'Generate client-ready markup with full audit trail' }
+      { title: 'Export Redlines', description: 'Download tracked Word changes and a separate owner memo' }
     ],
     outcomes: [
-      '90% faster first-pass review',
-      'Consistent risk identification across all contracts',
-      'Firm playbook enforced automatically',
-      'Complete audit trail for every review'
+      'Locate proposed edits alongside the original wording',
+      'Review targeted edits and their rationale',
+      'Apply the review instructions you provide',
+      'Accept or reject proposed changes in Word'
     ],
     sampleOutput: 'High Risk: Limitation of liability clause is one-sided, capping only vendor liability. Suggested revision: Add mutual cap with carve-outs for gross negligence.',
     proofType: 'before-after',
@@ -55,19 +56,19 @@ const workflows: Workflow[] = [
     icon: Search,
     title: 'Legal Research',
     tagline: 'Source-linked answers from case law and statutes',
-    description: 'Ask legal questions in natural language and receive comprehensive answers with verified citations to primary sources.',
+    description: 'Ask a legal question and review a memo grounded in excerpts from the connected authority index.',
     forRoles: ['Attorneys', 'Paralegals', 'Law Clerks'],
     steps: [
       { title: 'Ask Your Question', description: 'Natural language queries across jurisdictions' },
       { title: 'AI Searches Sources', description: 'Case law, statutes, regulations, and secondary sources' },
-      { title: 'Review Cited Answer', description: 'Every claim linked to verifiable primary authority' },
+      { title: 'Review Cited Answer', description: 'Review citations alongside the supplied authority excerpts' },
       { title: 'Verify & Apply', description: 'Confirm citations and integrate into your work product' }
     ],
     outcomes: [
-      '95% faster than traditional research',
-      'Every answer source-linked for verification',
-      'Multi-jurisdictional coverage',
-      'Reduces missed authorities risk'
+      'Review an answer and its source excerpts together',
+      'Trace each section to the cited sources',
+      'Coverage follows the connected authority index',
+      'Identify unresolved research questions'
     ],
     sampleOutput: 'California generally prohibits non-compete agreements under B&P Code 16600. Key exception: sale of business goodwill (16601). See Edwards v. Arthur Andersen LLP, 44 Cal. 4th 937 (2008).',
     proofType: 'output',
@@ -88,9 +89,9 @@ const workflows: Workflow[] = [
       { title: 'Review & Refine', description: 'Edit, enhance, and finalize for client delivery' }
     ],
     outcomes: [
-      '85% faster first drafts',
+      'Prepare a first draft from the supplied facts',
       'Consistent with firm style and standards',
-      'Grounded in your precedent library',
+      'Use a supplied template when available',
       'Reduces repetitive drafting work'
     ],
     proofType: 'screenshot',
@@ -101,8 +102,8 @@ const workflows: Workflow[] = [
     id: 'knowledge',
     icon: FolderSearch,
     title: 'Firm Knowledge Search',
-    tagline: 'Search across all firm documents instantly',
-    description: 'Query your entire document repository using natural language. Find relevant precedent, clauses, and work product in seconds.',
+    tagline: 'Search the connected firm index',
+    description: 'Query authorized firm material using natural language and review supporting excerpts.',
     forRoles: ['Attorneys', 'Paralegals', 'Staff'],
     steps: [
       { title: 'Upload Documents', description: 'Add contracts, briefs, memos to your knowledge base' },
@@ -111,8 +112,8 @@ const workflows: Workflow[] = [
       { title: 'Reuse & Reference', description: 'Copy language, cite precedent, build on past work' }
     ],
     outcomes: [
-      'Instant access to firm institutional knowledge',
-      'Find precedent across all matters',
+      'Find relevant work product in the connected index',
+      'Limit results to the user’s authorized material',
       'Reduce duplicated work',
       'Preserve knowledge when staff changes'
     ],
@@ -148,19 +149,19 @@ const workflows: Workflow[] = [
     icon: UserPlus,
     title: 'Client Intake',
     tagline: 'Streamline new client onboarding',
-    description: 'Automate intake form collection, conflict checks, and engagement letter preparation.',
+    description: 'Turn submitted intake facts into a draft review note or engagement letter.',
     forRoles: ['Staff', 'Paralegals', 'Attorneys'],
     steps: [
-      { title: 'Client Fills Intake Form', description: 'Customizable forms for matter type' },
-      { title: 'AI Organizes Information', description: 'Extract key data, flag conflicts' },
+      { title: 'Client Fills Intake Form', description: 'Intake facts come from the host application' },
+      { title: 'AI Organizes Information', description: 'Identify parties and missing information for staff review' },
       { title: 'Generate Engagement Letter', description: 'Pre-filled based on intake and firm templates' },
-      { title: 'Open Matter', description: 'Create matter with all relevant information' }
+      { title: 'Open Matter', description: 'Use the host application after attorney approval' }
     ],
     outcomes: [
       'Faster client onboarding',
       'Consistent intake process',
       'Reduced data entry errors',
-      'Automated conflict checking'
+      'Flag the intake for a human conflict review'
     ],
     proofType: 'screenshot',
     proofLabel: 'View Intake Flow',
@@ -185,8 +186,8 @@ const capabilities = [
   },
   {
     icon: Zap,
-    title: 'Instant Results',
-    description: 'Most analyses complete in seconds. Research queries, contract reviews, and draft generation all happen in real-time.',
+    title: 'Reviewable Drafts',
+    description: 'Review each output before using it. Larger contracts can require several model requests.',
     color: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
     iconColor: 'text-amber-400',
   },
@@ -200,33 +201,33 @@ const capabilities = [
 ];
 
 const trustPoints = [
-  { icon: Link2, label: 'Source-linked citations', desc: 'Every claim traced to primary authority' },
+  { icon: Link2, label: 'Source-linked citations', desc: 'Review the supplied sources behind cited sections' },
   { icon: Eye, label: 'Attorney review required', desc: 'AI outputs are drafts, not decisions' },
-  { icon: Shield, label: 'Client-authorized data only', desc: 'Matter-level isolation enforced' },
-  { icon: Clock, label: 'Full audit trail', desc: 'Who, what, when -- exportable' },
+  { icon: Shield, label: 'Client-authorized data only', desc: 'Access is scoped by the host application' },
+  { icon: Clock, label: 'Audit integration', desc: 'Connect the host audit store for deployment' },
 ];
 
 const workflowIntegrations = [
   {
     workflow: 'Contract Review',
     integrations: [
-      { name: 'Clio', icon: FileText, desc: 'Import contracts from matters' },
-      { name: 'Google Drive', icon: Folder, desc: 'Pull files directly' },
+      { name: 'Clio', icon: FileText, desc: 'Confirm access to the source matter and file' },
+      { name: 'Google Drive', icon: Folder, desc: 'Read file metadata through a configured connection' },
     ],
   },
   {
     workflow: 'Legal Research',
     integrations: [
-      { name: 'Email', icon: FileText, desc: 'Share research to clients' },
-      { name: 'Matter Management', icon: FileText, desc: 'Attach to case files' },
+      { name: 'Email', icon: FileText, desc: 'Confirm the workspace’s email integration' },
+      { name: 'Matter Management', icon: FileText, desc: 'Connect the host matter store' },
     ],
   },
   {
     workflow: 'Client Intake',
     integrations: [
-      { name: 'Web Embed', icon: FileText, desc: 'Forms on your website' },
-      { name: 'Stripe', icon: CreditCard, desc: 'Collect retainer payments' },
-      { name: 'Calendar', icon: Calendar, desc: 'Schedule consultations' },
+      { name: 'Web Embed', icon: FileText, desc: 'Connect a host intake form' },
+      { name: 'Stripe', icon: CreditCard, desc: 'Read invoice status through a configured connection' },
+      { name: 'Calendar', icon: Calendar, desc: 'Read calendar events through an approved connection' },
     ],
   },
 ];
@@ -255,7 +256,7 @@ export default function ProductPage() {
   return (
     <>
       <section className="relative bg-slate-950 pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-brand-500/[0.03] rounded-full blur-[120px]" />
         </div>
         <div className="container-max mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -267,8 +268,8 @@ export default function ProductPage() {
               AI workflows for real legal work.
             </h1>
             <p className="text-lg text-slate-200 leading-relaxed mb-8">
-              Six core workflows designed for how attorneys, paralegals, and staff actually work.
-              Each workflow produces verifiable, attorney-reviewable outputs.
+              Explore six workflows for attorneys, paralegals, and staff. The interactive demos use
+              sample data. Live workflows depend on the sources and connections your workspace enables.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/demo/contract" className="btn-primary text-sm px-8 py-3.5 gap-2">
@@ -387,7 +388,7 @@ export default function ProductPage() {
             <Link to="/pricing" className="btn-outline text-sm px-6 py-3">
               Compare Plans
             </Link>
-            <Link to="/contact" className="btn-outline text-sm px-6 py-3">
+            <Link to={demoBookingHref} className="btn-outline text-sm px-6 py-3">
               Book 15-min Demo
             </Link>
           </div>
@@ -665,7 +666,7 @@ export default function ProductPage() {
                 <Play className="w-4 h-4" />
                 Try Interactive Demo
               </Link>
-              <Link to="/contact" className="btn-outline text-sm px-8 py-3.5">
+              <Link to={demoBookingHref} className="btn-outline text-sm px-8 py-3.5">
                 Book 15-min Demo
               </Link>
               <Link to="/pricing" className="btn-outline text-sm px-8 py-3.5">

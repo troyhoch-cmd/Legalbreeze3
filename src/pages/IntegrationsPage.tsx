@@ -1,3 +1,4 @@
+import { demoBookingHref } from '../lib/demo-booking';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -9,7 +10,7 @@ import CTABar from '../components/home/CTABar';
 
 type SyncDirection = 'two-way' | 'one-way-import' | 'one-way-export';
 type SyncFrequency = 'real-time' | 'scheduled' | 'on-demand';
-type IntegrationStatus = 'live' | 'beta' | 'manual-import' | 'roadmap';
+type IntegrationStatus = 'reader' | 'needs-setup' | 'manual-import' | 'roadmap';
 
 interface Integration {
   icon: React.ElementType;
@@ -40,8 +41,8 @@ const categories: Category[] = [
         syncDirection: 'one-way-import',
         syncFrequency: 'on-demand',
         objectsSynced: ['Matters', 'Contacts'],
-        currentCapability: 'CSV import available now. Full API integration on roadmap.',
-        worksWith: 'Import your Clio data via CSV export, then use LegalBreeze AI on top',
+        currentCapability: 'CSV mappings can be previewed before the host application imports approved records.',
+        worksWith: 'Start with a Clio matter or contact export',
       },
       {
         icon: FileText,
@@ -50,7 +51,7 @@ const categories: Category[] = [
         syncDirection: 'one-way-import',
         syncFrequency: 'on-demand',
         objectsSynced: ['Matters', 'Contacts'],
-        currentCapability: 'CSV import available now. Full API integration on roadmap.',
+        currentCapability: 'CSV mappings can be previewed before the host application imports approved records.',
         worksWith: 'Use LegalBreeze AI alongside your existing MyCase workflows',
       },
       {
@@ -60,7 +61,7 @@ const categories: Category[] = [
         syncDirection: 'one-way-import',
         syncFrequency: 'on-demand',
         objectsSynced: ['Matters', 'Contacts'],
-        currentCapability: 'CSV import available now. Full API integration on roadmap.',
+        currentCapability: 'CSV mappings can be previewed before the host application imports approved records.',
         worksWith: 'Import data from PracticePanther and access AI-powered workflows',
       },
     ],
@@ -72,29 +73,29 @@ const categories: Category[] = [
       {
         icon: Calendar,
         name: 'Google Calendar',
-        status: 'live',
-        syncDirection: 'two-way',
-        syncFrequency: 'real-time',
-        objectsSynced: ['Appointments', 'Court Dates', 'Deadlines'],
-        worksWith: 'Works with your existing booking links and conflict detection',
+        status: 'reader',
+        syncDirection: 'one-way-import',
+        syncFrequency: 'on-demand',
+        objectsSynced: ['Calendar events'],
+        worksWith: 'Read events after connecting an approved Google account',
       },
       {
         icon: Calendar,
         name: 'Microsoft 365 Calendar',
-        status: 'live',
-        syncDirection: 'two-way',
-        syncFrequency: 'real-time',
-        objectsSynced: ['Events', 'Reminders', 'Scheduling Links'],
-        worksWith: 'Full Outlook and Teams integration for Microsoft ecosystem firms',
+        status: 'reader',
+        syncDirection: 'one-way-import',
+        syncFrequency: 'on-demand',
+        objectsSynced: ['Outlook calendar events'],
+        worksWith: 'Read events after connecting an approved Microsoft account',
       },
       {
         icon: Mail,
         name: 'Email SMTP/OAuth',
-        status: 'live',
+        status: 'needs-setup',
         syncDirection: 'two-way',
         syncFrequency: 'real-time',
         objectsSynced: ['Client Communications', 'Audit Logs'],
-        worksWith: 'Send through your own domain with Gmail and Outlook OAuth support',
+        worksWith: 'Confirm the existing email service and sender permissions before enabling email.',
       },
     ],
   },
@@ -109,7 +110,7 @@ const categories: Category[] = [
         syncDirection: 'two-way',
         syncFrequency: 'real-time',
         objectsSynced: ['Signature Requests', 'Completed Documents', 'Status Updates'],
-        currentCapability: 'Manual upload of signed documents available now.',
+        currentCapability: 'Confirm the signed-document upload process with your workspace administrator.',
         worksWith: 'Automate retainer and engagement letter workflows',
       },
       {
@@ -119,7 +120,7 @@ const categories: Category[] = [
         syncDirection: 'two-way',
         syncFrequency: 'real-time',
         objectsSynced: ['Signature Requests', 'Signed Documents'],
-        currentCapability: 'Manual upload of signed documents available now.',
+        currentCapability: 'Confirm the signed-document upload process with your workspace administrator.',
         worksWith: 'Streamline client onboarding with automated signature collection',
       },
     ],
@@ -131,11 +132,11 @@ const categories: Category[] = [
       {
         icon: CreditCard,
         name: 'Stripe',
-        status: 'live',
-        syncDirection: 'two-way',
-        syncFrequency: 'real-time',
-        objectsSynced: ['Invoices', 'Payments', 'Refunds', 'Payment Methods'],
-        worksWith: 'Accept cards and ACH with automated invoicing and trust account separation',
+        status: 'reader',
+        syncDirection: 'one-way-import',
+        syncFrequency: 'on-demand',
+        objectsSynced: ['Invoices', 'Amounts due', 'Invoice status'],
+        worksWith: 'Read invoice status after connecting an approved Stripe account',
       },
     ],
   },
@@ -146,22 +147,22 @@ const categories: Category[] = [
       {
         icon: Folder,
         name: 'Google Drive',
-        status: 'roadmap',
-        syncDirection: 'two-way',
-        syncFrequency: 'real-time',
-        objectsSynced: ['Documents', 'Folders', 'Permissions'],
-        currentCapability: 'Manual upload to LegalBreeze document vault available now.',
-        worksWith: 'Keep documents in Drive while accessing AI-powered search and analysis',
+        status: 'reader',
+        syncDirection: 'one-way-import',
+        syncFrequency: 'on-demand',
+        objectsSynced: ['File and folder metadata'],
+        currentCapability: 'Read API available for deployment verification.',
+        worksWith: 'List accessible files and folders without downloading file contents',
       },
       {
         icon: Folder,
         name: 'OneDrive/SharePoint',
-        status: 'roadmap',
-        syncDirection: 'two-way',
-        syncFrequency: 'real-time',
-        objectsSynced: ['Documents', 'Libraries', 'Access Controls'],
-        currentCapability: 'Manual upload to LegalBreeze document vault available now.',
-        worksWith: 'Microsoft 365 document workflows with LegalBreeze AI capabilities',
+        status: 'reader',
+        syncDirection: 'one-way-import',
+        syncFrequency: 'on-demand',
+        objectsSynced: ['OneDrive root file and folder metadata'],
+        currentCapability: 'Read API available for deployment verification.',
+        worksWith: 'Read OneDrive root metadata. SharePoint library access is planned.',
       },
     ],
   },
@@ -172,21 +173,21 @@ const categories: Category[] = [
       {
         icon: Globe,
         name: 'Web Intake Embed',
-        status: 'beta',
+        status: 'needs-setup',
         syncDirection: 'one-way-import',
         syncFrequency: 'real-time',
         objectsSynced: ['Lead Information', 'Form Submissions', 'Attachments'],
-        currentCapability: 'Shareable intake form links available. Embed widget in beta.',
-        worksWith: 'Embed forms on your website for automatic lead capture in dashboard',
+        currentCapability: 'Draft intake summaries from submitted facts. Form capture awaits the host application.',
+        worksWith: 'Connect an approved form and intake destination in your application.',
       },
     ],
   },
 ];
 
 const dataFeatures = [
-  { icon: Code, title: 'API Access', text: 'RESTful API for custom integrations and workflow automation. Available on Firm plans.' },
-  { icon: Link2, title: 'Webhook Support', text: 'Real-time event notifications for new leads, document uploads, payment receipts, and more.' },
-  { icon: Download, title: 'Full Data Export', text: 'Export all your data in standard formats (CSV, JSON) at any time. No vendor lock-in.' },
+  { icon: Code, title: 'API Access', text: 'Authenticated workflow endpoints support Word exports and approved data reads.' },
+  { icon: Link2, title: 'Webhooks', text: 'Planned for approved provider events and workspace notifications.' },
+  { icon: Download, title: 'Workflow Downloads', text: 'Export a tracked Word redline and a separate cited owner memo from the Word workflow.' },
   { icon: Workflow, title: 'Zapier (Planned)', text: 'Connect LegalBreeze to 5,000+ apps through Zapier for no-code automation.' },
 ];
 
@@ -194,22 +195,22 @@ const governanceFeatures = [
   {
     icon: Shield,
     title: 'Matter-Level Isolation',
-    text: 'Every integration respects matter boundaries. Data from one matter is never accessible through another, even within the same external system.',
+    text: 'The host application authorizes access to each matter and filters provider results before returning them.',
   },
   {
     icon: Lock,
     title: 'Least-Privilege Token Scopes',
-    text: 'Each connection requests only the minimum permissions needed. Admins review and approve scopes before any data flows.',
+    text: 'Configure provider credentials for the read scopes required by the workflow.',
   },
   {
     icon: Eye,
-    title: 'Full Audit Trail',
-    text: 'Every sync event, connection change, and data access is logged with who, what, when, and which matter. Exportable for compliance.',
+    title: 'Audit Events',
+    text: 'Use the host application’s audit store for connection changes and document access.',
   },
   {
     icon: CheckCircle2,
     title: 'Admin-Only Connection Control',
-    text: 'Only workspace admins can establish, modify, or revoke integration connections. Role-based access governs who sees synced data.',
+    text: 'Assign connection and data-access permissions in the host application.',
   },
 ];
 
@@ -248,9 +249,9 @@ const getSyncFrequencyLabel = (frequency: SyncFrequency) => {
 
 const getStatusBadgeClass = (status: IntegrationStatus) => {
   switch (status) {
-    case 'live':
+    case 'reader':
       return 'text-accent-500 bg-accent-500/10 border border-accent-500/20';
-    case 'beta':
+    case 'needs-setup':
       return 'text-brand-400 bg-brand-500/10 border border-brand-500/20';
     case 'manual-import':
       return 'text-sky-400 bg-sky-500/10 border border-sky-500/20';
@@ -261,12 +262,12 @@ const getStatusBadgeClass = (status: IntegrationStatus) => {
 
 const getStatusLabel = (status: IntegrationStatus) => {
   switch (status) {
-    case 'live':
-      return 'Live';
-    case 'beta':
-      return 'Beta';
+    case 'reader':
+      return 'Read API';
+    case 'needs-setup':
+      return 'Needs setup';
     case 'manual-import':
-      return 'Manual Import';
+      return 'CSV preview';
     case 'roadmap':
       return 'Roadmap';
   }
@@ -288,12 +289,12 @@ export default function IntegrationsPage() {
     }
   };
 
-  const liveCount = categories.reduce(
-    (sum, cat) => sum + cat.integrations.filter((i) => i.status === 'live').length,
+  const readCount = categories.reduce(
+    (sum, cat) => sum + cat.integrations.filter((i) => i.status === 'reader').length,
     0
   );
-  const betaCount = categories.reduce(
-    (sum, cat) => sum + cat.integrations.filter((i) => i.status === 'beta').length,
+  const setupCount = categories.reduce(
+    (sum, cat) => sum + cat.integrations.filter((i) => i.status === 'needs-setup').length,
     0
   );
   const manualCount = categories.reduce(
@@ -308,7 +309,7 @@ export default function IntegrationsPage() {
   return (
     <>
       <section className="relative bg-slate-950 pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-brand-500/[0.02] rounded-full blur-[120px]" />
         </div>
         <div className="container-max mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -317,18 +318,17 @@ export default function IntegrationsPage() {
               Integrations
             </p>
             <h1 className="text-display-sm md:text-display font-extrabold text-white mb-6">
-              Fits into your stack — no rip and replace.
+              Connect your practice tools.
             </h1>
             <p className="text-lg text-slate-300 leading-relaxed mb-4">
               Use LegalBreeze alongside your practice management and document tools. Start
               with the workflows that create immediate ROI, then expand integrations as needed.
             </p>
             <p className="text-base text-slate-400 leading-relaxed mb-8">
-              No migration headaches. No retraining on a new PMS. Connect your existing tools,
-              add AI intelligence, and start seeing results the same day.
+              Read APIs and CSV previews can be connected to the existing application. Confirm provider access and data permissions during setup.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-4">
-              <Link to="/contact" className="btn-primary text-sm px-8 py-3.5 gap-2">
+              <Link to={demoBookingHref} className="btn-primary text-sm px-8 py-3.5 gap-2">
                 Book a 15-min Demo
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -337,25 +337,25 @@ export default function IntegrationsPage() {
               </Link>
             </div>
             <p className="text-xs text-slate-500 mb-4">
-              Built for 5–25 attorney firms. Kickoff call included. No obligation.
+              Ask about setup for your workspace.
             </p>
             <p className="text-xs text-slate-500 mb-8">
-              Add AI without changing your system of record — and without training on your data.
+              Confirm how your workspace and provider handle connection data.
             </p>
             <div className="flex flex-wrap gap-4">
               <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-accent-500/10 border border-accent-500/20">
-                <span className="text-xl font-extrabold text-accent-400">{liveCount}</span>
-                <span className="text-sm text-accent-400/80">Live</span>
+                <span className="text-xl font-extrabold text-accent-400">{readCount}</span>
+                <span className="text-sm text-accent-400/80">Read APIs</span>
               </div>
-              {betaCount > 0 && (
+              {setupCount > 0 && (
                 <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-500/10 border border-brand-500/20">
-                  <span className="text-xl font-extrabold text-brand-400">{betaCount}</span>
-                  <span className="text-sm text-brand-400/80">Beta</span>
+                  <span className="text-xl font-extrabold text-brand-400">{setupCount}</span>
+                  <span className="text-sm text-brand-400/80">Needs setup</span>
                 </div>
               )}
               <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-sky-500/10 border border-sky-500/20">
                 <span className="text-xl font-extrabold text-sky-400">{manualCount}</span>
-                <span className="text-sm text-sky-400/80">Manual Import</span>
+                <span className="text-sm text-sky-400/80">CSV preview</span>
               </div>
               <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800/50 border border-slate-700">
                 <span className="text-xl font-extrabold text-slate-300">{roadmapCount}</span>
@@ -364,8 +364,8 @@ export default function IntegrationsPage() {
             </div>
             <div className="mt-8 inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-brand-500/20 bg-brand-500/5">
               <span className="text-sm text-slate-300">
-                <span className="text-white font-semibold">Augment, never replace.</span>{' '}
-                Keep Clio. Keep Outlook. Keep DocuSign. Add AI intelligence on top.
+                <span className="text-white font-semibold">Keep your existing system of record.</span>{' '}
+                Choose a workflow and confirm which connections your workspace needs.
               </span>
             </div>
           </div>
@@ -415,7 +415,7 @@ export default function IntegrationsPage() {
                 {category.title}
               </h2>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {category.integrations.map((integration) => {
                 const SyncIcon = getSyncIcon(integration.syncDirection);
                 return (
@@ -423,7 +423,7 @@ export default function IntegrationsPage() {
                     key={integration.name}
                     className="group p-6 rounded-2xl border border-slate-800 bg-slate-900/30 hover:border-slate-700 hover:bg-slate-900/50 transition-all duration-300"
                   >
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-slate-700/80 flex items-center justify-center transition-colors">
                           <integration.icon
@@ -432,7 +432,7 @@ export default function IntegrationsPage() {
                             aria-hidden="true"
                           />
                         </div>
-                        <h3 className="text-base font-semibold text-slate-50">
+                        <h3 className="text-base font-semibold text-slate-50 break-words">
                           {integration.name}
                         </h3>
                       </div>
@@ -452,7 +452,7 @@ export default function IntegrationsPage() {
                           aria-hidden="true"
                         />
                         <span className="text-slate-300 font-medium">
-                          {getSyncDirectionLabel(integration.syncDirection)}
+                          {integration.status === 'reader' ? 'Read-only' : getSyncDirectionLabel(integration.syncDirection)}
                         </span>
                       </div>
 
@@ -469,7 +469,7 @@ export default function IntegrationsPage() {
 
                       <div className="text-sm">
                         <span className="text-slate-500 text-xs font-medium uppercase tracking-wider">
-                          Objects synced
+                          Data scope
                         </span>
                         <div className="flex flex-wrap gap-1.5 mt-1.5">
                           {integration.objectsSynced.map((obj) => (
@@ -495,28 +495,27 @@ export default function IntegrationsPage() {
                     </p>
 
                     <div className="pt-4 border-t border-slate-800">
-                      {integration.status === 'live' ? (
+                      {integration.status === 'reader' ? (
                         <Link
-                          to="/dashboard/integrations"
-                          className="w-full btn-primary text-xs py-2.5 justify-center gap-2"
+                          to="/contact"
+                          className="w-full btn-outline text-xs py-2.5 justify-center gap-2"
                         >
-                          <Zap className="w-3.5 h-3.5" />
-                          Connect Now
+                          Request connection setup
                         </Link>
-                      ) : integration.status === 'beta' ? (
+                      ) : integration.status === 'needs-setup' ? (
                         <Link
                           to="/contact"
                           className="w-full btn-outline text-xs py-2.5 justify-center gap-2 border-brand-500/30 text-brand-400 hover:bg-brand-500/10"
                         >
-                          Request Beta Access
+                          Discuss setup
                         </Link>
                       ) : integration.status === 'manual-import' ? (
                         <Link
-                          to="/dashboard/documents"
+                          to="/contact"
                           className="w-full btn-outline text-xs py-2.5 justify-center gap-2"
                         >
                           <Download className="w-3.5 h-3.5" />
-                          Import via CSV
+                          Discuss CSV import
                         </Link>
                       ) : (
                         <button
@@ -654,7 +653,7 @@ export default function IntegrationsPage() {
             <div className="space-y-2">
               {[
                 { q: 'We can\'t pause work to migrate systems.', a: 'Start with LegalBreeze on real documents immediately. Connect deeper integrations over time — no migration required to get value.' },
-                { q: 'Does it sync everything?', a: 'We are explicit about what is available now vs. limited vs. planned. No surprises. Current available integrations are listed with full sync specs above.' },
+                { q: 'Does it sync everything?', a: 'Read APIs return one page of data on demand. Confirm your workspace’s enabled providers and whether it supports additional sync operations.' },
                 { q: 'Will this duplicate our PMS?', a: 'No. LegalBreeze is the AI workflow layer — not your system of record. It works alongside your PMS, not instead of it.' },
               ].map((obj, i) => (
                 <div key={i} className="p-5 rounded-xl border border-slate-800 bg-slate-900/30">

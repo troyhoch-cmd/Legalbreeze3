@@ -1,3 +1,4 @@
+import { demoBookingHref } from '../lib/demo-booking';
 import { Link } from 'react-router-dom';
 import {
   Brain, BookOpen, FileSearch, Database, Workflow,
@@ -160,7 +161,7 @@ export default function FeaturesPage() {
     <>
       {/* Hero */}
       <section className="relative bg-slate-950 pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-brand-500/[0.02] rounded-full blur-[120px]" />
         </div>
         <div className="container-max mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -379,7 +380,7 @@ export default function FeaturesPage() {
             ))}
           </div>
 
-          <Link to="/contact" className="btn-primary text-sm px-8 py-3.5 gap-2 inline-flex">
+          <Link to={demoBookingHref} className="btn-primary text-sm px-8 py-3.5 gap-2 inline-flex">
             Book a Live Demo
             <ArrowRight className="w-4 h-4" />
           </Link>
