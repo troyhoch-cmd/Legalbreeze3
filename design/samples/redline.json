@@ -1,0 +1,12 @@
+{
+  "edits": [
+    {
+      "original": "Vendor’s aggregate liability is limited to fees paid under this agreement. Customer’s liability is unlimited.",
+      "replacement": "Each party’s aggregate liability is limited to fees paid under this agreement in the 12 months preceding the event giving rise to the claim.",
+      "reason": "Apply the cap to both parties and specify the period used to calculate it. Confirm separately whether any claims should fall outside the cap.",
+      "start": 31,
+      "end": 140
+    }
+  ],
+  "revisedText": "§ 9.1 Limitation of Liability. Each party’s aggregate liability is limited to fees paid under this agreement in the 12 months preceding the event giving rise to the claim."
+}

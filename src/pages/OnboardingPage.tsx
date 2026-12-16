@@ -1,3 +1,4 @@
+import { demoBookingHref } from '../lib/demo-booking';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Users, FileText, Upload, Sparkles, FolderOpen, Share2, Shield, CheckCircle2, Circle, Calendar, File as FileEdit, Send, Plug, Check, Briefcase, ArrowRight, Play, BookOpen, Zap } from 'lucide-react';
@@ -118,9 +119,9 @@ export default function OnboardingPage() {
       title: 'Choose your role',
       description: 'Solo Attorney, Small Firm, or Paralegal',
       preview: (
-        <div className="flex gap-3 mt-4">
+        <div className="grid gap-3 mt-4 sm:grid-cols-3">
           {['Solo Attorney', 'Small Firm', 'Paralegal'].map((role) => (
-            <div key={role} className="flex-1 p-4 bg-slate-900/50 border border-slate-800 rounded-lg hover:border-brand-500/50 transition-colors cursor-pointer">
+            <div key={role} className="p-4 bg-slate-900/50 border border-slate-800 rounded-lg hover:border-brand-500/50 transition-colors cursor-pointer">
               <div className="text-sm font-medium text-slate-200">{role}</div>
             </div>
           ))}
@@ -222,9 +223,9 @@ export default function OnboardingPage() {
       title: 'Share or export',
       description: 'Send a one-pager, ROI snapshot, or security summary to your partner/committee',
       preview: (
-        <div className="flex gap-3 mt-4">
+        <div className="grid gap-3 mt-4 sm:grid-cols-3">
           {['One-Pager PDF', 'ROI Snapshot', 'Security Summary'].map((option) => (
-            <div key={option} className="flex-1 p-3 bg-slate-900/50 border border-slate-800 rounded-lg hover:border-brand-500/50 transition-colors cursor-pointer">
+            <div key={option} className="p-3 bg-slate-900/50 border border-slate-800 rounded-lg hover:border-brand-500/50 transition-colors cursor-pointer">
               <div className="text-xs font-medium text-slate-200">{option}</div>
             </div>
           ))}
@@ -258,7 +259,7 @@ export default function OnboardingPage() {
 
       <div className="section-padding pb-20">
         <div className="container-max">
-          <div className="grid lg:grid-cols-3 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
             <div className="lg:col-span-2">
               <div className="space-y-12">
                 {steps.map((step, index) => {
@@ -277,7 +278,7 @@ export default function OnboardingPage() {
                           )}
                         </div>
 
-                        <div className="flex-1 pb-8">
+                        <div className="min-w-0 flex-1 pb-8">
                           <div className="mb-2">
                             <div className="text-sm font-medium text-brand-500 mb-1">Step {index + 1}</div>
                             <h3 className="text-2xl font-bold text-slate-100 mb-2">{step.title}</h3>
@@ -456,7 +457,7 @@ export default function OnboardingPage() {
                 Start Free Trial
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link to="/contact" className="btn-outline text-sm px-8 py-3.5">
+              <Link to={demoBookingHref} className="btn-outline text-sm px-8 py-3.5">
                 Book a Guided Demo
               </Link>
             </div>

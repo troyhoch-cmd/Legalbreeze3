@@ -1,3 +1,4 @@
+import { demoBookingHref } from '../../lib/demo-booking';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -152,7 +153,7 @@ export default function ParalegalsPage() {
               Included on every plan — 2 paralegal/staff seats per attorney seat at no extra cost.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-4">
-              <Link to="/contact" className="btn-primary text-sm px-8 py-3.5 gap-2">
+              <Link to={demoBookingHref} className="btn-primary text-sm px-8 py-3.5 gap-2">
                 Book a 15-min Demo
                 <ArrowRight className="w-4 h-4" />
               </Link>

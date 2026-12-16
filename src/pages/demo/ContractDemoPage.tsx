@@ -1,3 +1,4 @@
+import { demoBookingHref } from '../../lib/demo-booking';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -71,7 +72,7 @@ const demoSteps = [
   { id: 4, label: 'Export or Act', icon: Download },
 ];
 
-export default function ContractDemoPage() {
+export default function ContractDemoPage({ redlineDemoHref }: { redlineDemoHref?: string } = {}) {
   const [analyzing, setAnalyzing] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [expandedClause, setExpandedClause] = useState<number | null>(0);
@@ -94,7 +95,7 @@ export default function ContractDemoPage() {
   return (
     <div className="min-h-screen bg-slate-950">
       <section className="relative pt-32 pb-12 md:pt-40 md:pb-16">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-brand-500/[0.02] rounded-full blur-[120px]" />
         </div>
         <div className="container-max mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -110,6 +111,11 @@ export default function ContractDemoPage() {
               See how LegalBreeze analyzes contracts clause-by-clause, identifies risks,
               and suggests redlines. This demo uses a sample vendor agreement.
             </p>
+            {redlineDemoHref && (
+              <Link to={redlineDemoHref} className="btn-outline mb-5 gap-2">
+                Try the before-and-after redline <ArrowRight size={16} />
+              </Link>
+            )}
             <div className="flex items-center gap-4 text-sm text-slate-400">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-brand-500" />
@@ -153,7 +159,7 @@ export default function ContractDemoPage() {
                     </div>
                   </div>
                   {idx < demoSteps.length - 1 && (
-                    <div className={`w-8 lg:w-16 h-0.5 mx-3 transition-colors duration-300 ${
+                    <div className={`w-4 sm:w-8 lg:w-16 h-0.5 mx-2 sm:mx-3 transition-colors duration-300 ${
                       currentStep > step.id ? 'bg-accent-500' : 'bg-slate-700'
                     }`} />
                   )}
@@ -345,7 +351,7 @@ export default function ContractDemoPage() {
                           compare against your playbooks, and share with your team.
                         </p>
                         <div className="grid sm:grid-cols-3 gap-3">
-                          <Link to="/contact" className="btn-primary text-sm px-4 py-2.5 gap-2 justify-center">
+                          <Link to={demoBookingHref} className="btn-primary text-sm px-4 py-2.5 gap-2 justify-center">
                             <Calendar className="w-4 h-4" />
                             Book Demo
                           </Link>
@@ -375,7 +381,7 @@ export default function ContractDemoPage() {
                     generate redlines, and track review history.
                   </p>
                   <div className="flex flex-wrap gap-3">
-                    <Link to="/contact" className="btn-primary text-sm px-6 py-2.5 gap-2">
+                    <Link to={demoBookingHref} className="btn-primary text-sm px-6 py-2.5 gap-2">
                       Book 15-min Demo
                       <ArrowRight className="w-4 h-4" />
                     </Link>

@@ -1,0 +1,37 @@
+{
+  "question": "How much notice does the customer need to give to prevent renewal, and how should it deliver that notice?",
+  "sections": [
+    {
+      "heading": "Brief answer",
+      "analysis": "Give written notice at least 30 calendar days before the current term expires. The agreement treats notice as effective on receipt, so account for delivery time.",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Delivery and timing",
+      "analysis": "Send the notice by certified mail with return receipt requested to the address in the signature block. Work backward from the current term’s end date to schedule delivery and retain proof of receipt.",
+      "sourceIds": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "label": "Sample vendor agreement · § 12.3",
+      "text": "The agreement renews for successive one-year terms unless either party gives written notice at least 30 calendar days before the current term expires."
+    },
+    {
+      "id": 2,
+      "label": "Sample vendor agreement · § 15.2",
+      "text": "Notices must be sent by certified mail, return receipt requested, to the address listed in the signature block. Notice is effective upon receipt."
+    }
+  ],
+  "openQuestions": [
+    "What is the current term’s end date?",
+    "Has either party updated its notice address?"
+  ]
+}

@@ -1,3 +1,4 @@
+import { demoBookingHref } from '../lib/demo-booking';
 import { Link } from 'react-router-dom';
 import { Target, Heart, Shield, Lightbulb, ArrowRight } from 'lucide-react';
 import CTABar from '../components/home/CTABar';
@@ -37,7 +38,7 @@ export default function AboutPage() {
   return (
     <>
       <section className="relative bg-slate-950 pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute bottom-1/4 left-1/3 w-[500px] h-[500px] bg-brand-500/[0.02] rounded-full blur-[120px]" />
         </div>
         <div className="container-max mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -53,7 +54,7 @@ export default function AboutPage() {
               partners in control — so firms can grow without sacrificing work product.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/contact" className="btn-primary text-sm px-8 py-3.5 gap-2">
+              <Link to={demoBookingHref} className="btn-primary text-sm px-8 py-3.5 gap-2">
                 Book a 15-min Demo
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -98,8 +99,8 @@ export default function AboutPage() {
             <div className="space-y-8">
               <div className="rounded-2xl overflow-hidden">
                 <img
-                  src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800"
-                  alt="LegalBreeze team"
+                  src="/legalbreeze-architecture.webp"
+                  alt="Sunlight along a series of limestone arches"
                   className="w-full h-72 lg:h-80 object-cover"
                   loading="lazy"
                 />

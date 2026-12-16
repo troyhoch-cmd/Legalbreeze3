@@ -34,24 +34,22 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 border-t border-slate-800/50">
+    <footer className="site-footer border-t border-slate-800/50">
       <div className="container-max mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 lg:gap-12">
           <div className="col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-5">
-              <Scale className="w-5 h-5 text-brand-500" strokeWidth={2.2} />
-              <span className="text-lg font-bold tracking-tight text-slate-50">
-                Legal<span className="text-brand-500">Breeze</span><span className="text-[0.6rem] align-super text-slate-500 ml-0.5">TM</span>
-              </span>
+            <Link to="/" className="site-wordmark text-slate-50" aria-label="LegalBreeze home">
+              <span className="site-mark"><Scale size={17} strokeWidth={1.65} /></span>
+              LegalBreeze
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed max-w-xs mb-4">
               Legal AI for the firms Big Law software overlooks. For solo lawyers, small firms,
               paralegals, and paraprofessionals.
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               30 N Gould St, Ste R, Sheridan, WY 82801
             </p>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               hello@legalbreeze.com
             </p>
           </div>
@@ -79,16 +77,16 @@ export default function Footer() {
 
         <div className="mt-16 pt-8 border-t border-slate-800/50">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               &copy; {new Date().getFullYear()} LegalBreeze, Inc. All rights reserved.
               LegalBreeze is a federally registered trademark.
             </p>
             <div className="flex items-center gap-6">
-              <span className="text-xs text-slate-500">No training on customer data. Ever.</span>
-              <Link to="/trust-center" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">See Trust Center</Link>
+              <span className="text-xs text-slate-400">No training on customer data. Ever.</span>
+              <Link to="/trust-center" className="text-xs text-slate-400 hover:text-slate-300 transition-colors">See Trust Center</Link>
             </div>
           </div>
-          <p className="text-xs text-slate-500 leading-relaxed mt-4 max-w-4xl">
+          <p className="text-xs text-slate-400 leading-relaxed mt-4 max-w-4xl">
             <span className="font-semibold text-slate-400">Important:</span> LegalBreeze AI provides legal technology software
             and legal information workflows. It is not a law firm, does not provide legal advice, and does not replace attorney
             judgment. AI outputs should be reviewed and verified by a qualified legal professional before use with clients,
